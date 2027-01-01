@@ -1,0 +1,99 @@
+{
+  "about": "SHA-256 of the WAV files of short stretches. Rust, Python and WebAssembly have to give the same ones.",
+  "sounds": [
+    {
+      "request": {
+        "track": "clock"
+      },
+      "sha256": "184c568a3d619b4c7d0aee5ba6f7f1a57510284523614afa899eb72f1666612a",
+      "stretch_s": [
+        30,
+        40
+      ]
+    },
+    {
+      "request": {
+        "track": "clock",
+        "version": 2
+      },
+      "sha256": "65d374f15a2fe2b9fa41bd9990277ca146f42d05ac1570b733d9808c82ba99b5",
+      "stretch_s": [
+        24,
+        34
+      ]
+    },
+    {
+      "request": {
+        "track": "clock",
+        "version": 3
+      },
+      "sha256": "befc555ecea1ecb4023c32f51c27b9ce7603234c815c8429821b28b0ea699874",
+      "stretch_s": [
+        50,
+        60
+      ]
+    },
+    {
+      "request": {
+        "track": "heartbeat"
+      },
+      "sha256": "4003d44bf26925bfdc019cfa613de3a49a289a824fb28422a2f35c58ac8b062e",
+      "stretch_s": [
+        14,
+        24
+      ]
+    },
+    {
+      "request": {
+        "track": "heartbeat",
+        "version": 2
+      },
+      "sha256": "68f7e8f4d6f10b537e4cfc4664f090f90b5a02fa1c58c1256aa2c0b194cdbcc1",
+      "stretch_s": [
+        44,
+        54
+      ]
+    },
+    {
+      "request": {
+        "track": "heartbeat",
+        "version": 3
+      },
+      "sha256": "9f640ec14681ed0678d6c83b843ea72c63be1b76db3d56d5ba0931c02ca25f28",
+      "stretch_s": [
+        16,
+        26
+      ]
+    },
+    {
+      "request": {
+        "seed": 4,
+        "track": "clock",
+        "version": 2
+      },
+      "sha256": "7e0f7742e92d8f514b080f85818165d02b421e815fbd6a0093e2f57cf618c041",
+      "stretch_s": [
+        0,
+        8
+      ]
+    },
+    {
+      "request": {
+        "data": {
+          "human_period_h": 6,
+          "mouse_period_h": [
+            2,
+            3
+          ],
+          "segments": 38
+        },
+        "track": "clock"
+      },
+      "sha256": "5ea8184844b3e35cf7cca868f28d5dfaa722cd423cf2792f8ad193ca08ba9c32",
+      "stretch_s": [
+        0,
+        8
+      ]
+    }
+  ]
+}

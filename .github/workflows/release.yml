@@ -1,0 +1,134 @@
+name: release
+
+# A version tag publishes. The repository's whole ci runs first, with the packages built for
+# every platform they are published for, and every track is rendered; then PyPI, npm and
+# crates.io get the packages, one after the other; last comes the GitHub release, which Zenodo
+# archives, and the tracks are attached to it as FLAC and MP3 with their manifests. A manual run
+# on a branch is a dry run: it checks and builds everything and uploads nothing. A manual run on
+# a tag publishes that tag, which is how a release that stopped half way is finished.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+    with:
+      full: true
+
+  # The page in web/ is built from a clone, so what it needs has to come from npm: a package that is
+  # looked for in a folder beside the repository is there for nobody else.
+  page:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Every dependency of the page comes from npm
+        run: |
+          if grep -n '"file:' web/package.json; then
+            echo "::error file=web/package.json::replace the file: dependency by a version that is on npm"
+            exit 1
+          fi
+
+  # Every version of every track, rendered on a machine that is not the author's, with its manifest and its record. Then the
+  # check makes all of it again and compares each byte. A dry run does this too.
+  album:
+    needs: checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Render every track, and check it
+        run: |
+          sudo apt-get update && sudo apt-get install --yes --no-install-recommends ffmpeg
+          cargo build --release
+          target/release/first-days render all --out album
+          target/release/first-days check album
+      - name: FLAC and MP3 of every sound
+        run: python3 scripts/pack.py album release
+      - uses: actions/upload-artifact@v7
+        with:
+          name: album
+          path: release/
+          if-no-files-found: error
+
+  # The upload jobs stay in this file: PyPI's trusted publishing does not accept a job that
+  # lives in a reusable workflow, and crates.io and npm check this workflow's file name. They
+  # run one after the other. PyPI is first because it checks the most about a package, and
+  # crates.io last because it can take nothing back: if one fails, nothing after it has been
+  # uploaded, and the failed job can be run again.
+  pypi:
+    needs: [checks, page, album]
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: python-dist-*
+          merge-multiple: true
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          skip-existing: true
+
+  npm:
+    needs: pypi
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: npm-package
+      - uses: chethandvg/.github/actions/publish-npm@v1
+        with:
+          token: ${{ secrets.NPM_TOKEN }}
+
+  crates-io:
+    needs: npm
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: chethandvg/.github/actions/publish-crate@v1
+        with:
+          token: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+
+  release:
+    needs: crates-io
+    permissions:
+      contents: write
+    uses: chethandvg/.github/.github/workflows/release.yml@v1
+
+  # The music on the release page, beside the notes.
+  attach:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: album
+          path: release
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" release/* --clobber --repo "$GITHUB_REPOSITORY"

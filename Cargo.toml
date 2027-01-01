@@ -1,0 +1,50 @@
+[package]
+name = "first-days-album"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "An album released track by track; each track ships its audio and its manifest, and the command draws its film."
+license = "PolyForm-Noncommercial-1.0.0"
+authors = ["Chethan Dandebala Venkatarama"]
+repository = "https://github.com/chethandvg/first-days-album"
+homepage = "https://chethandvg.github.io/frequencies-of-life/repos/first-days-album/"
+readme = "README.md"
+keywords = ["album", "sonification", "generative-music", "data-art", "installation"]
+categories = ["multimedia::audio", "visualization"]
+include = ["/src", "/README.md", "/LICENSE", "/LICENSES", "/NOTICE", "/CHANGELOG.md"]
+
+# The command: `cargo run --release --bin first-days -- list`.
+[[bin]]
+name = "first-days"
+path = "src/bin/first-days.rs"
+
+[dependencies]
+# Track 1, the released piece: pinned, because its bytes are.
+fertilization-sonification = "=0.1.1"
+# Every measured value, read with its claim id.
+biological-rhythms-dataset = "=0.1.2"
+# Composes the chords, tunes, basses and drums of tracks 2 and 3.
+biological-harmony = "0.1.0"
+# Plays tracks 2 and 3: a band for any score.
+functional-music-generators = "0.1.0"
+# MIDI files.
+sonification-core = "0.2.0"
+# Logarithms that are the same number on every computer; those of the standard library are not.
+libm = "0.2.16"
+sha2 = "0.10.9"
+serde = { version = "1.0.228", features = ["derive"] }
+# float_roundtrip parses every number exactly, so a score goes through JSON unchanged.
+serde_json = { version = "1.0.154", features = ["float_roundtrip"] }
+
+[dev-dependencies]
+# Momentary loudness, for the tests of the sound.
+audio-safety-math = "0.1.1"
+golden-vectors = { git = "https://github.com/chethandvg/evidence-kernel", tag = "v0.1.0" }
+
+# The tests render minutes of sound: without optimisation they would take as long to run as to hear.
+[profile.dev]
+opt-level = 3
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"

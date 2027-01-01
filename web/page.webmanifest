@@ -1,0 +1,11 @@
+{
+  "name": "First days album",
+  "short_name": "First days",
+  "description": "An album about the first weeks of life, made note by note on your own device from measured numbers.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#17191c",
+  "theme_color": "#17191c",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

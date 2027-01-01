@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-GB" data-dj-theme="graphite">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
+  <!-- SPDX-FileCopyrightText: 2026 Chethan Dandebala Venkatarama -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'IMPORTMAP'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>First days album</title>
+  <meta name="description" content="An album about the first weeks of life, made note by note in your browser from measured numbers. Every note can say where it comes from.">
+  <meta name="theme-color" content="#17191c">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="page.webmanifest">
+  <link rel="stylesheet" href="vendor/design-system/src/tokens.css">
+  <link rel="stylesheet" href="vendor/design-system/src/kit.css">
+  <link rel="stylesheet" href="page.css">
+  <script type="importmap">{ "imports": {
+    "@chethandvg/design-system": "./vendor/design-system/src/index.js",
+    "@chethandvg/design-system/core.js": "./vendor/design-system/src/core.js",
+    "@chethandvg/design-system/seeds.js": "./vendor/design-system/src/seeds.js",
+    "@chethandvg/visuals-core": "./vendor/visuals-core/src/index.js",
+    "@chethandvg/visuals-core/player.js": "./vendor/visuals-core/src/player.js"
+  } }</script>
+  <script type="module" src="page.js"></script>
+</head>
+<body>
+  <div id="album">
+    <header>
+      <h1>First days album</h1>
+      <p>Music about the first weeks of life, made note by note on your own device. Nothing here is a recording. The ticks of the clocks and the first cell divisions keep measured time; the heartbeats follow the measured median of each week, and what lies between two of them is an assumption; in Genesis the waking egg follows a model, and some times are assumptions. The rest is composed, and that anything sounds, and how, is a choice.</p>
+      <noscript><p role="alert">This page makes its sound with JavaScript and WebAssembly, and JavaScript is switched off.</p></noscript>
+    </header>
+
+    <main>
+      <nav aria-labelledby="choose">
+        <h2 id="choose">Tracks</h2>
+        <div id="tracks" class="tracks" role="radiogroup" aria-labelledby="choose"></div>
+      </nav>
+
+      <article aria-labelledby="title">
+        <p id="when" class="soft"></p>
+        <h2 id="title">Loading</h2>
+        <p id="before" class="before" role="note" hidden></p>
+        <p id="about"></p>
+
+        <life-scene id="scene" safe="title"></life-scene>
+        <p id="now" class="now" aria-live="polite"></p>
+
+        <section class="player" aria-label="Player">
+          <div class="keys">
+            <dj-button id="play" label="Play" size="xl"></dj-button>
+            <dj-button id="stop" label="Stop"></dj-button>
+          </div>
+          <div id="place"></div>
+          <dj-knob id="volume" label="Volume" min="0" max="1" step="0.01" default="0.3" value="0.3"></dj-knob>
+          <p id="making" class="making" hidden><span id="making-text"></span> <progress id="making-bar" max="1" value="0" aria-labelledby="making-text"></progress></p>
+        </section>
+        <p id="problem" role="alert" hidden></p>
+
+        <section aria-labelledby="from">
+          <h3 id="from">Where does this note come from?</h3>
+          <p class="soft">Press the picture, or the key, at any moment. The notes of that moment stay here until you ask again.</p>
+          <dj-button id="ask" label="These notes"></dj-button>
+          <ul id="notes" class="notes" aria-label="The notes of the moment"></ul>
+        </section>
+
+        <section id="versions-box" aria-labelledby="versions-title">
+          <h3 id="versions-title">Versions</h3>
+          <p class="soft">The same data as another piece of music. The first one stands on the album until a choice is made.</p>
+          <div id="versions" class="versions"></div>
+        </section>
+
+        <section aria-labelledby="in-words">
+          <h3 id="in-words">In words</h3>
+          <p id="words"></p>
+          <p id="seen" class="soft"></p>
+        </section>
+
+        <details id="manifest">
+          <summary>The manifest: every layer of the music</summary>
+          <dl id="layers"></dl>
+          <p id="files" class="files"></p>
+        </details>
+      </article>
+
+      <aside aria-labelledby="more">
+        <h2 id="more">This page</h2>
+        <dj-choice id="look" label="Light" options="dark:Dark|light:Light" value="dark"></dj-choice>
+        <dj-choice id="motion" label="Motion" options="auto:As my device|reduced:Less" value="auto"></dj-choice>
+        <p class="soft">Keys: <kbd>Space</kbd> plays and pauses, <kbd>←</kbd> and <kbd>→</kbd> go five seconds.</p>
+        <h3>Full screen</h3>
+        <p>For a museum, a festival or a waiting room: the album in a loop, with sound, large letters and nothing to press. It begins with the track that is chosen here and goes on through the others. Two of the three let you hear the heartbeat of human embryos; the title says so each time before it begins.</p>
+        <dj-button id="hall-key" label="Full screen"></dj-button>
+        <h3>Listening</h3>
+        <p>Begin softly, and turn it up only until you like it. The music is meant for a room, not for headphones or loudspeakers on a pregnant belly, and nothing is claimed about an effect on anybody.</p>
+      </aside>
+    </main>
+
+    <footer>
+      <p>Music, pictures, scores and manifests: Chethan Dandebala Venkatarama, <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>. The program: PolyForm Noncommercial. <a href="https://github.com/chethandvg/first-days-album">Source, tests and the page of every track</a>.</p>
+      <p id="offline" class="soft"></p>
+    </footer>
+  </div>
+
+  <div id="hall" class="hall" hidden>
+    <life-scene id="hall-scene" words="off" safe="none"></life-scene>
+    <div id="hall-words" class="hall-words" aria-live="off">
+      <p id="hall-title"></p>
+      <p id="hall-line"></p>
+      <p id="hall-note"></p>
+    </div>
+    <div id="hall-address" class="hall-address">
+      <svg id="hall-code" role="img" aria-label="QR code with the address of this page" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path fill="#000"/></svg>
+      <p id="hall-url"></p>
+    </div>
+    <section id="hall-desk" class="hall-desk" aria-label="For whoever looks after the machine">
+      <p id="hall-state"></p>
+      <div class="keys">
+        <dj-button id="hall-start" label="Start with sound" size="xl"></dj-button>
+        <dj-button id="hall-mute" label="Sound off"></dj-button>
+        <dj-button id="hall-leave" label="Leave"></dj-button>
+      </div>
+      <dj-knob id="hall-volume" label="Volume" min="0" max="1" step="0.01" default="1" value="1"></dj-knob>
+      <p class="soft">This desk goes away by itself. A key, or a finger held for three seconds, brings it back.</p>
+    </section>
+  </div>
+</body>
+</html>

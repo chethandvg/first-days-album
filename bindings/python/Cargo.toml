@@ -1,0 +1,22 @@
+[package]
+name = "first-days-album-py"
+version = "0.1.0"
+edition = "2024"
+license = "PolyForm-Noncommercial-1.0.0"
+publish = false
+
+[lib]
+name = "first_days_album"
+crate-type = ["cdylib"]
+
+[dependencies]
+first_days_album_rs = { package = "first-days-album", path = "../.." }
+pyo3 = { version = "0.30.1", features = ["abi3-py310"] }
+# rust-numpy, the PyO3 project's NumPy bindings (BSD-2-Clause): sound comes back as numpy arrays.
+numpy = "0.30.0"
+# Requests, scores and manifests cross into Python as JSON-shaped dicts and lists.
+serde = "1.0.228"
+serde_json = { version = "1.0.154", features = ["float_roundtrip"] }
+
+# A separate workspace, so the core crate's `cargo test` never links Python.
+[workspace]

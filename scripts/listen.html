@@ -1,0 +1,111 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 -->
+<!-- SPDX-FileCopyrightText: 2026 Chethan Dandebala Venkatarama -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First days album: choose by ear</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --ground: oklch(0.17 0.03 264); --card: oklch(0.225 0.034 262); --line: oklch(0.36 0.04 262);
+    --ink: oklch(0.94 0.03 96); --soft: oklch(0.78 0.03 250); --light: oklch(0.82 0.13 85);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+  main { max-width: 72rem; margin: 0 auto; padding: clamp(1rem, 4vw, 3rem); }
+  h1 { font: 400 clamp(2rem, 6vw, 3.4rem)/1.05 Georgia, serif; margin: 0 0 0.75rem; }
+  h2 { font: 400 1.6rem/1.2 Georgia, serif; margin: 0; }
+  h3 { font-size: 1.05rem; margin: 0; }
+  p { margin: 0.35rem 0; max-width: 62ch; }
+  .soft { color: var(--soft); }
+  .bar { position: sticky; top: 0; z-index: 1; background: var(--ground); border-bottom: 1px solid var(--line); padding: 0.75rem 0; margin: 1.5rem 0; display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; }
+  .bar label { display: flex; gap: 0.6rem; align-items: center; }
+  input[type="range"] { accent-color: var(--light); inline-size: min(12rem, 50vw); }
+  section { margin: 2.5rem 0; }
+  .versions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin-top: 1rem; }
+  article { background: var(--card); border: 1px solid var(--line); border-radius: 0.9rem; padding: 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  article.playing { border-color: var(--light); }
+  article p { flex: 1; }
+  audio { inline-size: 100%; }
+  button, .choose { font: inherit; color: inherit; background: none; border: 1px solid var(--line); border-radius: 2rem; padding: 0.4rem 1rem; cursor: pointer; }
+  .choose { display: inline-flex; gap: 0.5rem; align-items: center; align-self: start; }
+  .choose:has(:checked) { border-color: var(--light); color: var(--light); }
+  input[type="radio"] { accent-color: var(--light); }
+  :focus-visible { outline: 2px solid var(--light); outline-offset: 2px; }
+  fieldset { border: 0; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+  legend { padding: 0; margin-block-end: 0.4rem; color: var(--soft); }
+  .before { border-inline-start: 4px solid var(--light); padding-inline-start: 1rem; }
+  textarea { inline-size: 100%; min-block-size: 9rem; background: var(--card); color: inherit; border: 1px solid var(--line); border-radius: 0.6rem; padding: 0.75rem; font: 0.95rem/1.5 ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<main>
+  <h1>First days album: choose by ear</h1>
+  <p>Track 1, Genesis, is finished. Tracks 2 and 3 have three versions each, whole pieces of three to five minutes. They are equally loud, so what you like is the music and not the volume. Every sound is made by a program; there are no recordings.</p>
+  <p class="soft">Take one track an evening, once on loudspeakers and once on headphones, and hear each version to its end. Three questions help: Can you hum something of it afterwards? Did you wait for something, and did it come? Do you want to hear it again tomorrow?</p>
+  <div class="bar">
+    <label>Volume <input id="volume" type="range" min="0" max="1" step="0.01" value="0.4"></label>
+    <span id="now" class="soft" role="status">Nothing is playing.</span>
+  </div>
+  <div id="tracks"></div>
+  <section>
+    <h2>Your choice</h2>
+    <p class="soft">It is kept in this browser. Write what you wish for under the lines, copy the text and send it back.</p>
+    <textarea id="choice" aria-label="Your choice as text"></textarea>
+    <p><button type="button" id="copy">Copy</button></p>
+  </section>
+  <p class="soft">Music: CC BY 4.0, Chethan Dandebala Venkatarama. Nothing is claimed about an effect of this music on anybody.</p>
+</main>
+<script>
+  const tracks = /*TRACKS*/[];
+  const KEY = "first-days-choice";
+  const stored = () => { try { return JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch { return {}; } };
+  const chosen = stored();
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(chosen)); } catch { /* a browser that keeps nothing */ } };
+  const make = (tag, props = {}, ...children) => { const e = Object.assign(document.createElement(tag), props); e.append(...children); return e; };
+  const volume = document.getElementById("volume");
+  const area = document.getElementById("choice");
+  const players = [];
+  const lines = () => tracks.map((t) => {
+    const v = t.versions.find((v) => v.number === chosen[t.name]?.version);
+    return `Track ${t.number}, ${t.title}: ${v ? `version ${v.number}, ${v.name}` : "no version chosen yet"}`;
+  }).join("\n");
+  const tell = () => { area.value = `${lines()}\n${chosen.wishes ?? ""}`; };
+  const choose = (track, what, value) => { chosen[track] = { ...chosen[track], [what]: value }; keep(); tell(); };
+  /** A button that is one of several. */
+  const pick = (track, what, value, text) => {
+    const input = make("input", { type: "radio", name: `${track}-${what}`, checked: chosen[track]?.[what] === value, onchange: () => choose(track, what, value) });
+    return make("label", { className: "choose" }, input, text);
+  };
+  for (const t of tracks) {
+    const box = make("div", { className: "versions" });
+    for (const v of t.versions) {
+      const audio = make("audio", { controls: true, preload: "none", src: v.file });
+      audio.setAttribute("aria-label", `${t.title}, version ${v.number}: ${v.name}`);
+      players.push(audio);
+      const card = make("article", {}, make("h3", { textContent: `${v.number}. ${v.name}` }), make("p", { textContent: v.about }), audio, pick(t.name, "version", v.number, "This one"));
+      audio.onplay = () => {
+        for (const other of players) if (other !== audio) other.pause();
+        audio.volume = Number(volume.value);
+        card.classList.add("playing");
+        document.getElementById("now").textContent = `Track ${t.number}, version ${v.number}: ${v.name}`;
+      };
+      audio.onpause = () => card.classList.remove("playing");
+      box.append(card);
+    }
+    const words = [make("h2", { textContent: `Track ${t.number}, ${t.title}` }), make("p", { className: "soft", textContent: t.about })];
+    if (t.before) words.splice(1, 0, make("p", { className: "before", textContent: t.before }));
+    document.getElementById("tracks").append(make("section", {}, ...words, box));
+  }
+  area.oninput = () => { chosen.wishes = area.value.split("\n").slice(tracks.length).join("\n"); keep(); };
+  volume.oninput = () => players.forEach((a) => (a.volume = Number(volume.value)));
+  document.getElementById("copy").onclick = async () => {
+    area.select();
+    try { await navigator.clipboard.writeText(area.value); } catch { document.execCommand("copy"); }
+  };
+  tell();
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "upload_type": "software",
+  "title": "First days album",
+  "description": "Music about the first weeks of life, composed by a program from measured numbers: the cell divisions, the segmentation clock and the first heartbeat, each track with a manifest that says where every note comes from, and a command that draws its film.",
+  "creators": [
+    {
+      "name": "Dandebala Venkatarama, Chethan",
+      "orcid": "0009-0006-6099-343X"
+    }
+  ],
+  "license": "polyform-noncommercial-1.0.0",
+  "keywords": [
+    "album",
+    "sonification",
+    "generative-music",
+    "data-art",
+    "installation",
+    "developmental-biology"
+  ],
+  "notes": "Dual licence: the music, audio, video, scores and manifests are under CC BY 4.0 (LICENSES/CC-BY-4.0.txt); the code is under the PolyForm Noncommercial License 1.0.0 (LICENSE). Zenodo records one licence, so this software record shows the code licence."
+}

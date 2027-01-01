@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "First days album"
+abstract: "Music about the first weeks of life, composed by a program from measured numbers: the cell divisions, the segmentation clock and the first heartbeat, each track with a manifest that says where every note comes from, and a command that draws its film."
+authors:
+  - given-names: "Chethan"
+    family-names: "Dandebala Venkatarama"
+    alias: "chethandvg"
+    orcid: "https://orcid.org/0009-0006-6099-343X"
+repository-code: "https://github.com/chethandvg/first-days-album"
+url: "https://chethandvg.github.io/frequencies-of-life/repos/first-days-album/"
+license:
+  - PolyForm-Noncommercial-1.0.0
+  - CC-BY-4.0
+version: 0.1.0
+date-released: "2026-12-25"
+keywords:
+  - album
+  - sonification
+  - generative-music
+  - data-art
+  - installation
+  - developmental-biology
